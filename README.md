@@ -1,6 +1,8 @@
 # PeekPanda MCP
 
-PeekPanda provides iOS competitor intelligence: Meta ads, App Store keyword positions, ASO, viral posts, and market charts. It is a hosted remote MCP server at `https://mcp.peekpanda.com/mcp` over streamable HTTP; this repository contains documentation and registry metadata only, not the server code.
+[![PeekPanda MCP connector](https://glama.ai/mcp/connectors/io.github.fdarkaou/peekpanda-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.fdarkaou/peekpanda-mcp)
+
+PeekPanda provides iOS competitor intelligence: Meta & Apple paid ads, App Store keyword positions, ASO, viral organic posts, Web2App quiz funnels, social fleets, and market charts. It is a hosted remote MCP server at `https://mcp.peekpanda.com/mcp` over streamable HTTP; this repository contains documentation and registry metadata only, not the server code.
 
 ## Endpoint
 
@@ -28,6 +30,10 @@ An unauthenticated request returns `401` with a `WWW-Authenticate` header pointi
 
 ## Install
 
+### Claude.ai / Claude Desktop
+
+Connect from the [Claude Connectors Directory (`claude.ai/directory/peekpanda`)](https://claude.ai/directory/peekpanda), or add custom remote MCP URL `https://mcp.peekpanda.com/mcp` in **Settings > Connectors**.
+
 ### Claude Code
 
 ```bash
@@ -50,6 +56,24 @@ Add this to `~/.cursor/mcp.json`, then sign in when prompted:
 
 To use an API key instead, add `"headers": {"Authorization": "Bearer ${env:PEEKPANDA_TOKEN}"}` to the `peekpanda` server configuration.
 
+### Cline
+
+Add a remote Streamable HTTP MCP server in Cline's `cline_mcp_settings.json` using an API key from PeekPanda **Account > API keys**:
+
+```json
+{
+  "mcpServers": {
+    "peekpanda": {
+      "type": "streamableHttp",
+      "url": "https://mcp.peekpanda.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_PEEKPANDA_API_KEY"
+      }
+    }
+  }
+}
+```
+
 ### Codex
 
 ```bash
@@ -62,7 +86,7 @@ In developer mode, use **Settings > Connectors / Apps** to add a custom connecto
 
 ## Tools
 
-Each tool call passes `request.action`. The `show_*` tools render inline widgets in clients that support MCP app UIs.
+Each tool call passes `request.action` (or direct arguments for fleet/Web2App tools). The `show_*` tools render inline widgets in clients that support MCP app UIs.
 
 | Tool | Title | Scope | Actions |
 |---|---|---|---|
@@ -75,6 +99,8 @@ Each tool call passes `request.action`. The `show_*` tools render inline widgets
 | `boards` | Read boards of apps and saved ads | read | `list`, `get`, `memberships` |
 | `starter_boards` | Browse curated starter boards | read | `list`, `search`, `detail` |
 | `get_market` | Get App Store market reads | read | `overview`, `leaderboard`, `signals`, `charts` |
+| `get_app_fleet` | Inspect observed TikTok & Instagram account fleets | read | direct |
+| `get_web2app_funnels` | Inspect stored Web2App quiz funnels & paywalls | read | direct |
 | `adopt_starter_board` | Add selected apps from a starter board to your boards | write | `adopt` |
 | `save` | Save or unsave a creative | write | `organic`, `unsave_organic`, `ad`, `unsave_ad` |
 | `refresh` | Run an explicit expensive refresh | write | `aso_collection`, `ad_refresh`, `estimates`, `technology`, `aso_app`, `aso_keyword`, `ad_transcript`, `ad_analysis` |
@@ -90,11 +116,10 @@ Each tool call passes `request.action`. The `show_*` tools render inline widgets
 ## Data coverage
 
 - PeekPanda covers iOS apps only, not Android.
-- Paid ads data covers Meta ads.
+- Paid ads data covers Meta Ads and Apple Ads with observation dates (run length is observed duration, not spend or ROAS).
 - Keyword data covers the US App Store in English. Search positions are observed, and the popularity score is not search volume.
-- Revenue and download figures are modelled estimates.
+- Revenue and download figures are modelled directional estimates.
 - Data consists of stored, dated observations and is not real-time.
-- PeekPanda is not an official Claude connector.
 
 ## Documentation and support
 
@@ -102,6 +127,7 @@ Each tool call passes `request.action`. The `show_*` tools render inline widgets
 - [OAuth guide](https://peekpanda.com/docs/mcp-oauth)
 - [MCP tool reference](https://peekpanda.com/docs/mcp-tools)
 - [API quickstart](https://peekpanda.com/docs/quickstart)
+- [PeekPanda Pricing](https://peekpanda.com/pricing)
 - [PeekPanda](https://peekpanda.com)
 
 Support: [hello@peekpanda.com](mailto:hello@peekpanda.com)
